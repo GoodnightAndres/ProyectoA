@@ -1,0 +1,22 @@
+version: 2.1
+
+jobs:
+  build:
+    docker:
+      - image: cimg/base:2025.09
+    steps:
+      - checkout
+      - run:
+          name: Crear carpeta build
+          command: mkdir -p build
+      - run:
+          name: Compilar programa en C
+          command: gcc -o build/arteASCII src/main.c
+      - run:
+          name: Ejecutar programa
+          command: ./build/arteASCII
+
+workflows:
+  build_and_test:
+    jobs:
+      - build
